@@ -441,6 +441,45 @@ section { padding: var(--space-2xl) 0; position: relative; }
 .project-links a { color: var(--text-secondary); font-size: 1.1rem; transition: color var(--duration-fast); }
 .project-links a:hover { color: var(--accent-1); }
 
+/* PROJECT CAROUSELS AND DETAIL MODAL */
+.project-card { position: relative; }
+.project-card.hidden { display: none; }
+.project-carousel { position: relative; width: 100%; height: 220px; overflow: hidden; background: var(--bg-secondary); }
+.carousel-track { position: absolute; inset: 0; }
+.carousel-track figure { position: absolute; inset: 0; margin: 0; opacity: 0; transform: translateX(12px); transition: opacity 350ms ease, transform 350ms ease; pointer-events: none; }
+.carousel-track figure.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+.carousel-track img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carousel-track figcaption { position: absolute; left: 12px; bottom: 10px; padding: 5px 9px; border-radius: 999px; background: rgba(15,23,42,.72); color: #fff; font-size: .72rem; backdrop-filter: blur(8px); opacity: 0; }
+.project-carousel:hover figcaption { opacity: 1; }
+.carousel-nav { position: absolute; z-index: 4; top: 50%; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; background: rgba(15,23,42,.72); color: #fff; display: grid; place-items: center; transform: translateY(-50%); cursor: pointer; backdrop-filter: blur(8px); transition: background var(--duration-fast), transform var(--duration-fast); }
+.carousel-nav:hover { background: var(--accent-1); color: #0f172a; }
+.carousel-nav.prev { left: 12px; }
+.carousel-nav.next { right: 12px; }
+.carousel-counter { position: absolute; z-index: 4; right: 12px; top: 12px; padding: 5px 9px; border-radius: 999px; background: rgba(15,23,42,.72); color: #fff; font-size: .72rem; }
+.carousel-dots { position: absolute; z-index: 4; left: 50%; bottom: 12px; display: flex; gap: 6px; transform: translateX(-50%); }
+.carousel-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; transition: width var(--duration-fast), background var(--duration-fast); }
+.carousel-dots button.active { width: 18px; border-radius: 999px; background: var(--accent-1); }
+.project-category { display: block; margin-bottom: 7px; color: var(--accent-1); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.project-card-actions { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.project-card-actions a { color: var(--text-secondary); }
+.project-details-btn { border: 1px solid var(--border-color); border-radius: 999px; background: transparent; color: var(--text-primary); padding: 8px 13px; font-family: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+.project-details-btn:hover { border-color: var(--accent-1); color: var(--accent-1); }
+.project-modal { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: 24px; background: rgba(2,6,23,.72); backdrop-filter: blur(12px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 240ms ease, visibility 240ms ease; }
+.project-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
+.project-modal-card { position: relative; width: min(980px, 100%); max-height: calc(100vh - 48px); overflow: auto; border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--bg-card); box-shadow: var(--shadow-elevated); }
+.project-modal-close { position: absolute; z-index: 8; right: 14px; top: 14px; width: 40px; height: 40px; border: 1px solid var(--border-color); border-radius: 50%; background: rgba(15,23,42,.78); color: #fff; cursor: pointer; }
+.project-modal-gallery .project-carousel { height: min(420px, 48vh); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.project-modal-body { padding: 24px; }
+.project-modal-category { color: var(--accent-1); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.project-modal-body h2 { margin: 6px 0 10px; }
+.project-modal-body > p { color: var(--text-secondary); }
+.project-modal-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; }
+.project-modal-columns h3 { font-size: .95rem; margin-bottom: 10px; }
+.project-modal-columns ul { margin: 0; padding-left: 18px; color: var(--text-secondary); }
+.project-modal-columns li { margin: 5px 0; }
+.project-role { font-size: .9rem; }
+.project-modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+
 /* CONTACT */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: start; }
 .contact-form { display: flex; flex-direction: column; gap: var(--space-sm); }
@@ -489,6 +528,13 @@ footer .heart { color: #ef4444; animation: heartbeat 1.2s ease-in-out infinite; 
     #backToTop { bottom: 20px; right: 20px; width: 40px; height: 40px; font-size: 0.9rem; }
     .about-image-wrapper { aspect-ratio: 1 / 1; max-width: 320px; margin: 0 auto; }
     .about-stats { justify-content: center; }
+    .project-carousel { height: 210px; }
+    .project-modal { padding: 10px; }
+    .project-modal-card { max-height: calc(100vh - 20px); }
+    .project-modal-gallery .project-carousel { height: 280px; }
+    .project-modal-columns { grid-template-columns: 1fr; gap: 12px; }
+    .project-modal-body { padding: 18px; }
+    .carousel-nav { width: 42px; height: 42px; }
 }
 @media (min-width: 769px) and (max-width: 1024px) {
     .about-grid { gap: var(--space-lg); }

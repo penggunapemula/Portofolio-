@@ -23,7 +23,6 @@
     const backToTop = document.getElementById('backToTop');
     const contactForm = document.getElementById('contactForm');
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
     const currentYearSpan = document.getElementById('currentYear');
     const typedElement = document.getElementById('typed-text');
     const scrollProgress = document.getElementById('scrollProgress');
@@ -252,22 +251,225 @@
         });
     });
 
-    // ========== PROJECT FILTER (dengan transisi halus) ==========
+    // ========== PROJECTS ==========
+    const projects = [
+        {
+            id: 'sistem-informasi-mahasiswa',
+            title: 'Sistem Informasi Mahasiswa',
+            category: 'webapp',
+            categoryLabel: 'Web Application',
+            description: 'Aplikasi sistem informasi akademik terintegrasi untuk mahasiswa, dosen, dan admin.',
+            longDescription: 'Platform akademik berbasis web yang menghubungkan kegiatan perkuliahan, administrasi, dan layanan mahasiswa dalam satu sistem berdasarkan role pengguna.',
+            technologies: ['React.js', 'Vite', 'Java', 'Spring Boot 3', 'MySQL', 'REST API', 'JWT'],
+            features: ['Dashboard berdasarkan role', 'Manajemen KRS dan KHS', 'Jadwal dan presensi', 'Materi dan pengumpulan tugas', 'Nilai dan transkrip', 'Poin SKP', 'Layanan surat dan administrasi', 'Pengumuman, kalender, notifikasi, dan keuangan'],
+            role: 'Pengembangan full-stack, integrasi REST API, dan implementasi antarmuka responsif.',
+            github: '', demo: '',
+            images: [
+                { src: 'assets/projects/sistem-informasi-mahasiswa/beranda.png', alt: 'Screenshot halaman beranda Sistem Informasi Mahasiswa' },
+                { src: 'assets/projects/sistem-informasi-mahasiswa/dashboard-mahasiswa.png', alt: 'Screenshot dashboard mahasiswa' },
+                { src: 'assets/projects/sistem-informasi-mahasiswa/dashboard-dosen.png', alt: 'Screenshot dashboard dosen' },
+                { src: 'assets/projects/sistem-informasi-mahasiswa/dashboard-admin.png', alt: 'Screenshot dashboard admin akademik' },
+                { src: 'assets/projects/sistem-informasi-mahasiswa/login.png', alt: 'Screenshot halaman login portal mahasiswa' }
+            ]
+        },
+        {
+            id: 'parcelku',
+            title: 'Parcelku',
+            category: 'webapp',
+            categoryLabel: 'Web Application',
+            description: 'Website pemesanan parcel seserahan dengan katalog produk dan paket yang dapat disesuaikan.',
+            longDescription: 'Aplikasi pemesanan parcel yang mendukung kustomisasi isi dan kartu ucapan, keranjang, voucher, pembayaran, pelacakan pesanan, chat pelanggan, ulasan, serta dashboard administrasi.',
+            technologies: ['Python', 'Flask', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
+            features: ['Katalog produk dan pilihan paket', 'Kustomisasi isi parcel', 'Pengaturan kartu ucapan', 'Keranjang dan pemesanan', 'Voucher dan pembayaran', 'Pelacakan pesanan', 'Chat pelanggan dan ulasan', 'Dashboard administrasi'],
+            role: 'Pengembangan fitur web, integrasi alur pemesanan, dan penyusunan antarmuka responsif.',
+            github: '', demo: '',
+            images: [
+                { src: 'assets/projects/parcelku/beranda.png', alt: 'Screenshot halaman beranda Parcelku' },
+                { src: 'assets/projects/parcelku/buat-parcel.png', alt: 'Screenshot halaman kustomisasi dan pemesanan parcel' },
+                { src: 'assets/projects/parcelku/masuk.png', alt: 'Screenshot halaman masuk Parcelku' },
+            ]
+        },
+        {
+            id: 'estimasi-berat-hewan',
+            title: 'Estimasi Berat Hewan',
+            category: 'ai',
+            categoryLabel: 'AI / Machine Learning',
+            description: 'Aplikasi kecerdasan buatan untuk memperkirakan berat hewan dari foto kamera atau galeri.',
+            longDescription: 'Aplikasi yang membantu menghasilkan perkiraan berat hewan berdasarkan gambar. Hasil ditampilkan beserta informasi ketidakpastian dan dapat diunduh dalam format JSON.',
+            technologies: ['Python', 'FastAPI', 'PyTorch', 'Scikit-learn', 'XGBoost', 'HTML', 'CSS', 'JavaScript'],
+            features: ['Pemilihan jenis hewan', 'Pengambilan gambar melalui kamera', 'Unggah gambar dari perangkat', 'Panduan pengambilan gambar', 'Proses estimasi berbasis gambar', 'Hasil estimasi dan ketidakpastian', 'Unduhan hasil JSON'],
+            role: 'Pengembangan antarmuka, integrasi API estimasi, dan pengalaman alur unggah serta kamera.',
+            github: '', demo: '',
+            images: [
+                { src: 'assets/projects/estimasi-berat-hewan/beranda.png', alt: 'Screenshot antarmuka Estimasi Berat Hewan; status menunjukkan server offline saat gambar diambil' }
+            ]
+        },
+        {
+            id: 'sakit-learn',
+            title: 'SakitLearn',
+            category: 'ai',
+            categoryLabel: 'AI / Machine Learning',
+            description: 'Aplikasi klasifikasi tingkat obesitas berbasis ensemble machine learning dengan riwayat pengguna.',
+            longDescription: 'Aplikasi web Flask yang memprediksi kategori tingkat obesitas menggunakan ensemble LightGBM dan MLP, dilengkapi probabilitas model, autentikasi pengguna, serta penyimpanan riwayat dan feedback prediksi.',
+            technologies: ['Python', 'Flask', 'MySQL', 'LightGBM', 'MLP', 'Hugging Face', 'pytest'],
+            features: ['Klasifikasi kategori obesitas', 'Probabilitas Ensemble, LightGBM, dan MLP', 'Registrasi dan login pengguna', 'Riwayat prediksi', 'Feedback akurasi prediksi', 'Integrasi artefak Hugging Face', 'Pengujian unit dan integrasi'],
+            role: 'Pengembangan antarmuka, integrasi model prediksi, dan penyajian hasil serta riwayat pengguna.',
+            github: '', demo: '',
+            images: [
+                { src: 'assets/projects/sakit-learn/beranda.svg', alt: 'Visual preview beranda aplikasi SakitLearn' },
+                { src: 'assets/projects/sakit-learn/klasifikasi.svg', alt: 'Visual preview form klasifikasi tingkat obesitas' },
+                { src: 'assets/projects/sakit-learn/riwayat.svg', alt: 'Visual preview riwayat prediksi pengguna' },
+                { src: 'assets/projects/sakit-learn/akun.svg', alt: 'Visual preview autentikasi pengguna SakitLearn' }
+            ]
+        },
+        {
+            id: 'camrent',
+            title: 'CamRent',
+            category: 'webapp',
+            categoryLabel: 'Web Application',
+            description: 'Marketplace penyewaan kamera, lensa, lighting, audio, tripod, dan gimbal.',
+            longDescription: 'Platform marketplace berbasis Laravel yang membantu pengguna menemukan peralatan kreatif, melihat spesifikasi dan harga, melakukan pemesanan, mengelola keranjang, dan mendapatkan bantuan melalui fitur chat.',
+            technologies: ['Laravel', 'PHP', 'Blade', 'MySQL', 'Tailwind CSS', 'JavaScript'],
+            features: ['Marketplace peralatan kreatif', 'Pencarian dan filter produk', 'Detail produk dan spesifikasi', 'Keranjang dan pemesanan', 'Dashboard mitra dan pelanggan', 'Chat layanan pelanggan', 'Rekomendasi dan metode pembayaran'],
+            role: 'Pengembangan alur marketplace, antarmuka responsif, dan integrasi fitur pemesanan.',
+            github: '', demo: '',
+            images: [
+                { src: 'assets/projects/camrent/sony-a7iii.jpg', alt: 'Foto produk kamera Sony A7 III pada CamRent' },
+                { src: 'assets/projects/camrent/canon-eos-r6.jpg', alt: 'Foto produk kamera Canon EOS R6 pada CamRent' },
+                { src: 'assets/projects/camrent/dji-rs3-gimbal.jpg', alt: 'Foto produk DJI RS3 gimbal pada CamRent' },
+                { src: 'assets/projects/camrent/rode-ntg5.jpg', alt: 'Foto produk mikrofon RODE NTG5 pada CamRent' }
+            ]
+        },
+        {
+            id: 'siventus',
+            title: 'SIVENTUS',
+            category: 'webapp',
+            categoryLabel: 'Web Application',
+            description: 'Sistem manajemen event kampus untuk pendaftaran, kategori sesi, pembayaran, dan dashboard.',
+            longDescription: 'Aplikasi Laravel untuk mengelola event kampus, sesi, kategori peserta, pendaftaran, pembayaran, data peserta, panitia, serta dashboard admin.',
+            technologies: ['Laravel', 'PHP', 'Blade', 'MySQL', 'Bootstrap', 'JavaScript'],
+            features: ['Landing page dan daftar event', 'Pendaftaran peserta', 'Pilih kategori dan sesi', 'Cek status pendaftaran', 'Pembayaran', 'Dashboard panitia', 'Pengelolaan event, admin, panitia, dan peserta'],
+            role: 'Pengembangan full-stack, pembuatan dashboard, dan implementasi alur pendaftaran event.',
+            github: '', demo: '',
+            images: [
+                { src: 'assets/projects/siventus/landing-page.png', alt: 'Tampilan landing page SIVENTUS' },
+                { src: 'assets/projects/siventus/dashboard.png', alt: 'Tampilan dashboard panitia SIVENTUS' },
+                { src: 'assets/projects/siventus/pendaftaran.png', alt: 'Tampilan pendaftaran peserta SIVENTUS' },
+                { src: 'assets/projects/siventus/status.png', alt: 'Tampilan cek status pendaftaran SIVENTUS' }
+            ]
+        }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    const projectModal = document.getElementById('projectModal');
+
+    function carouselMarkup(project, context) {
+        return `<div class="project-carousel" data-carousel="${context}-${project.id}" data-index="0">
+            <button type="button" class="carousel-nav prev" data-carousel-prev aria-label="Gambar sebelumnya"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="carousel-nav next" data-carousel-next aria-label="Gambar berikutnya"><i class="fas fa-chevron-right"></i></button>
+            <div class="carousel-track">${project.images.map((image, index) => `<figure class="${index === 0 ? 'active' : ''}" data-slide="${index}"><img src="${image.src}" alt="${image.alt}" loading="lazy" draggable="false"><figcaption>${context === 'modal' ? 'Galeri project' : 'Visual project'} ${index + 1}/${project.images.length}</figcaption></figure>`).join('')}</div>
+            <div class="carousel-counter" aria-live="polite">1/${project.images.length}</div>
+            <div class="carousel-dots">${project.images.map((_, index) => `<button type="button" class="${index === 0 ? 'active' : ''}" data-slide-to="${index}" aria-label="Buka gambar ${index + 1}"></button>`).join('')}</div>
+        </div>`;
+    }
+
+    function renderProjects() {
+        projectsGrid.replaceChildren();
+        const uniqueProjects = [...new Map(projects.map(project => [project.id, project])).values()];
+        projectsGrid.innerHTML = uniqueProjects.map(project => `<article class="project-card" data-category="${project.category}" data-project-id="${project.id}">
+            ${carouselMarkup(project, 'card')}
+            <div class="project-info">
+                <span class="project-category">${project.categoryLabel}</span>
+                <h3>${project.title}</h3>
+                <p>${project.description}</p>
+                <div class="project-tags">${project.technologies.slice(0, 5).map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
+                <div class="project-card-actions">
+                    <button type="button" class="project-details-btn" data-view-project="${project.id}"><i class="fas fa-up-right-and-down-left-from-center"></i> View Details</button>
+                    ${project.github ? `<a href="${project.github}" target="_blank" rel="noopener" aria-label="GitHub ${project.title}"><i class="fab fa-github"></i></a>` : ''}
+                    ${project.demo ? `<a href="${project.demo}" target="_blank" rel="noopener" aria-label="Live demo ${project.title}"><i class="fas fa-external-link-alt"></i></a>` : ''}
+                </div>
+            </div>
+        </article>`).join('');
+        bindProjectEvents();
+    }
+
+    function setCarouselSlide(carousel, index) {
+        const slides = [...carousel.querySelectorAll('[data-slide]')];
+        const dots = [...carousel.querySelectorAll('[data-slide-to]')];
+        const normalized = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === normalized));
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === normalized));
+        carousel.dataset.index = String(normalized);
+        const counter = carousel.querySelector('.carousel-counter');
+        if (counter) counter.textContent = `${normalized + 1}/${slides.length}`;
+    }
+
+    function bindProjectEvents() {
+        projectsGrid.querySelectorAll('.project-carousel').forEach(carousel => {
+            carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => setCarouselSlide(carousel, Number(carousel.dataset.index) - 1));
+            carousel.querySelector('[data-carousel-next]').addEventListener('click', () => setCarouselSlide(carousel, Number(carousel.dataset.index) + 1));
+            carousel.querySelectorAll('[data-slide-to]').forEach(dot => dot.addEventListener('click', () => setCarouselSlide(carousel, Number(dot.dataset.slideTo))));
+            let startX = 0;
+            carousel.addEventListener('touchstart', event => { startX = event.changedTouches[0].clientX; }, { passive: true });
+            carousel.addEventListener('touchend', event => {
+                const delta = event.changedTouches[0].clientX - startX;
+                if (Math.abs(delta) > 40) setCarouselSlide(carousel, Number(carousel.dataset.index) + (delta < 0 ? 1 : -1));
+            }, { passive: true });
+        });
+        projectsGrid.querySelectorAll('[data-view-project]').forEach(button => {
+            button.addEventListener('click', () => openProjectModal(button.dataset.viewProject));
+        });
+    }
+
+    function openProjectModal(id) {
+        const project = projects.find(item => item.id === id);
+        if (!project) return;
+        document.getElementById('projectModalCategory').textContent = project.categoryLabel;
+        document.getElementById('projectModalTitle').textContent = project.title;
+        document.getElementById('projectModalDescription').textContent = project.longDescription;
+        document.getElementById('projectModalTech').innerHTML = project.technologies.map(tag => `<span class="tag">${tag}</span>`).join('');
+        document.getElementById('projectModalFeatures').innerHTML = project.features.map(feature => `<li>${feature}</li>`).join('');
+        document.getElementById('projectModalRole').textContent = project.role;
+        document.getElementById('projectModalGallery').innerHTML = carouselMarkup(project, 'modal');
+        document.getElementById('projectModalActions').innerHTML = `${project.github ? `<a class="btn btn-secondary" href="${project.github}" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>` : ''}${project.demo ? `<a class="btn btn-primary" href="${project.demo}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : ''}`;
+        const modalCarousel = projectModal.querySelector('.project-carousel');
+        modalCarousel.querySelector('[data-carousel-prev]').addEventListener('click', () => setCarouselSlide(modalCarousel, Number(modalCarousel.dataset.index) - 1));
+        modalCarousel.querySelector('[data-carousel-next]').addEventListener('click', () => setCarouselSlide(modalCarousel, Number(modalCarousel.dataset.index) + 1));
+        modalCarousel.querySelectorAll('[data-slide-to]').forEach(dot => dot.addEventListener('click', () => setCarouselSlide(modalCarousel, Number(dot.dataset.slideTo))));
+        let startX = 0;
+        modalCarousel.addEventListener('touchstart', event => { startX = event.changedTouches[0].clientX; }, { passive: true });
+        modalCarousel.addEventListener('touchend', event => {
+            const delta = event.changedTouches[0].clientX - startX;
+            if (Math.abs(delta) > 40) setCarouselSlide(modalCarousel, Number(modalCarousel.dataset.index) + (delta < 0 ? 1 : -1));
+        }, { passive: true });
+        projectModal.classList.add('open');
+        projectModal.setAttribute('aria-hidden', 'false');
+        body.style.overflow = 'hidden';
+        projectModal.querySelector('.project-modal-close').focus();
+    }
+
+    function closeProjectModal() {
+        projectModal.classList.remove('open');
+        projectModal.setAttribute('aria-hidden', 'true');
+        body.style.overflow = '';
+    }
+
+    if (projectModal) {
+        projectModal.querySelector('.project-modal-close').addEventListener('click', closeProjectModal);
+        projectModal.addEventListener('click', event => { if (event.target === projectModal) closeProjectModal(); });
+    }
+
+    renderProjects();
+
+    // ========== PROJECT FILTER ==========
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             const filter = btn.dataset.filter;
-            projectCards.forEach(card => {
-                const category = card.dataset.category;
-                const shouldShow = filter === 'all' || category === filter;
-                if (shouldShow) {
-                    card.classList.remove('hidden');
-                    requestAnimationFrame(() => card.classList.remove('filtering-out'));
-                } else if (!card.classList.contains('hidden')) {
-                    card.classList.add('filtering-out');
-                    setTimeout(() => card.classList.add('hidden'), 250);
-                }
+            projectsGrid.querySelectorAll('.project-card').forEach(card => {
+                const shouldShow = filter === 'all' || card.dataset.category === filter;
+                card.classList.toggle('hidden', !shouldShow);
             });
         });
     });
@@ -321,6 +523,9 @@
             }
             body.style.overflow = '';
             if (hamburger) hamburger.focus();
+        }
+        if (e.key === 'Escape' && projectModal && projectModal.classList.contains('open')) {
+            closeProjectModal();
         }
     });
 
