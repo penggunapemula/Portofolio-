@@ -312,14 +312,15 @@
             description: 'Aplikasi klasifikasi tingkat obesitas berbasis ensemble machine learning dengan riwayat pengguna.',
             longDescription: 'Aplikasi web Flask yang memprediksi kategori tingkat obesitas menggunakan ensemble LightGBM dan MLP, dilengkapi probabilitas model, autentikasi pengguna, serta penyimpanan riwayat dan feedback prediksi.',
             technologies: ['Python', 'Flask', 'MySQL', 'LightGBM', 'MLP', 'Hugging Face', 'pytest'],
-            features: ['Klasifikasi kategori obesitas', 'Probabilitas Ensemble, LightGBM, dan MLP', 'Registrasi dan login pengguna', 'Riwayat prediksi', 'Feedback akurasi prediksi', 'Integrasi artefak Hugging Face', 'Pengujian unit dan integrasi'],
-            role: 'Pengembangan antarmuka, integrasi model prediksi, dan penyajian hasil serta riwayat pengguna.',
+            features: ['Klasifikasi kategori obesitas', 'Probabilitas Ensemble, LightGBM, dan MLP', 'Registrasi dan login pengguna', 'Riwayat prediksi dengan pencarian, filter, dan pengurutan', 'Ekspor CSV dan cetak PDF riwayat', 'Feedback akurasi prediksi', 'Integrasi artefak Hugging Face', 'Pengujian unit dan integrasi'],
+            role: 'Mengerjakan frontend aplikasi serta backend riwayat prediksi menggunakan Python Flask.',
             github: '', demo: '',
             images: [
-                { src: 'assets/projects/sakit-learn/beranda.svg', alt: 'Visual preview beranda aplikasi SakitLearn' },
-                { src: 'assets/projects/sakit-learn/klasifikasi.svg', alt: 'Visual preview form klasifikasi tingkat obesitas' },
-                { src: 'assets/projects/sakit-learn/riwayat.svg', alt: 'Visual preview riwayat prediksi pengguna' },
-                { src: 'assets/projects/sakit-learn/akun.svg', alt: 'Visual preview autentikasi pengguna SakitLearn' }
+                { src: 'assets/projects/sakit-learn/beranda.png', alt: 'Halaman beranda SakitLearn dengan pengenalan model ensemble dan ringkasan evaluasi' },
+                { src: 'assets/projects/sakit-learn/klasifikasi.png', alt: 'Form klasifikasi status obesitas dengan input data individu' },
+                { src: 'assets/projects/sakit-learn/riwayat.png', alt: 'Riwayat klasifikasi dengan ringkasan, filter, ekspor, dan daftar hasil' },
+                { src: 'assets/projects/sakit-learn/tentang.png', alt: 'Halaman tentang aplikasi SakitLearn dan arsitektur model ensemble' },
+                { src: 'assets/projects/sakit-learn/cara-kerja.png', alt: 'Penjelasan cara kerja sistem dan empat kategori hasil klasifikasi' }
             ]
         },
         {
@@ -337,7 +338,15 @@
                 { src: 'assets/projects/camrent/sony-a7iii.jpg', alt: 'Foto produk kamera Sony A7 III pada CamRent' },
                 { src: 'assets/projects/camrent/canon-eos-r6.jpg', alt: 'Foto produk kamera Canon EOS R6 pada CamRent' },
                 { src: 'assets/projects/camrent/dji-rs3-gimbal.jpg', alt: 'Foto produk DJI RS3 gimbal pada CamRent' },
-                { src: 'assets/projects/camrent/rode-ntg5.jpg', alt: 'Foto produk mikrofon RODE NTG5 pada CamRent' }
+                { src: 'assets/projects/camrent/rode-ntg5.jpg', alt: 'Foto produk mikrofon RODE NTG5 pada CamRent' },
+                { src: 'assets/projects/camrent/beranda.png', alt: 'Halaman beranda CamRent dengan rekomendasi alat kreatif yang sedang tren' },
+                { src: 'assets/projects/camrent/katalog.png', alt: 'Katalog alat sewa dengan pencarian, filter kategori, dan daftar produk' },
+                { src: 'assets/projects/camrent/katalog-lanjutan.png', alt: 'Kartu produk katalog CamRent dengan harga, stok, dan aksi penyewaan' },
+                { src: 'assets/projects/camrent/detail-produk.png', alt: 'Detail alat dengan spesifikasi, harga sewa, dan pilihan checkout' },
+                { src: 'assets/projects/camrent/keranjang.png', alt: 'Halaman keranjang sewa dan rekomendasi alat' },
+                { src: 'assets/projects/camrent/daftar-mitra.png', alt: 'Formulir pendaftaran mitra penyewaan alat CamRent' },
+                { src: 'assets/projects/camrent/bantuan.png', alt: 'Halaman pengaduan pelanggan, live chat, dan riwayat tiket bantuan' },
+                { src: 'assets/projects/camrent/masuk.png', alt: 'Halaman masuk dan pendaftaran akun pelanggan CamRent' }
             ]
         },
         {
