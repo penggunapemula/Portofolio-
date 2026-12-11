@@ -123,7 +123,7 @@
     }
 
     // ========== TYPING EFFECT ==========
-    const words = ['Frontend', 'UI/UX Designer', 'Tech Lover'];
+    const words = ['Junior Full-Stack Developer', 'UI/UX Designer'];
     let wordIndex = 0, charIndex = 0, isDeleting = false;
     function type() {
         if (!typedElement) return;
