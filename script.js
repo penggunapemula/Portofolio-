@@ -357,6 +357,29 @@
                 { src: 'assets/projects/siventus/pendaftaran.png', alt: 'Tampilan pendaftaran peserta SIVENTUS' },
                 { src: 'assets/projects/siventus/status.png', alt: 'Tampilan cek status pendaftaran SIVENTUS' }
             ]
+        },
+        {
+            id: 'work-flow',
+            title: 'Work Flow',
+            category: 'webapp',
+            categoryLabel: 'Web Application',
+            description: 'Workspace produktivitas akademik untuk mengelola tugas, jadwal kuliah, kalender, sesi fokus, dan IPK.',
+            longDescription: 'Aplikasi produktivitas mahasiswa bernama StudyFlow yang menyatukan tugas, jadwal kuliah, kalender akademik, timer Pomodoro, dan kalkulator IP/IPK dalam satu dashboard. Akun dan data disimpan secara lokal di browser tanpa backend.',
+            technologies: ['React 18', 'Vite', 'JavaScript', 'CSS', 'React Router', 'LocalStorage', 'Lucide React', 'Recharts'],
+            features: ['Dashboard progres dan produktivitas', 'Manajemen tugas dengan status, prioritas, dan deadline', 'Jadwal kuliah mingguan', 'Kalender akademik dan event', 'Timer fokus Pomodoro dengan durasi kustom', 'Kalkulator IP semester dan simulasi IPK', 'Autentikasi lokal dan profil pengguna', 'Pengingat browser serta ekspor/impor data'],
+            role: 'Pengembangan aplikasi frontend, state management, autentikasi lokal, dan fitur produktivitas akademik.',
+            github: '', demo: '',
+            images: [
+                { src: 'assets/projects/work-flow/dashboard.png', alt: 'Dashboard StudyFlow dengan ringkasan tugas dan progres belajar' },
+                { src: 'assets/projects/work-flow/tasks.png', alt: 'Daftar tugas dengan filter, status, dan deadline' },
+                { src: 'assets/projects/work-flow/calendar.png', alt: 'Kalender akademik berisi deadline, kelas, dan event' },
+                { src: 'assets/projects/work-flow/schedule.png', alt: 'Jadwal kuliah mingguan' },
+                { src: 'assets/projects/work-flow/focus-timer.png', alt: 'Timer fokus Pomodoro dengan pengaturan durasi' },
+                { src: 'assets/projects/work-flow/gpa-calculator.png', alt: 'Kalkulator IP semester dan simulasi IPK' },
+                { src: 'assets/projects/work-flow/sign-in.png', alt: 'Halaman masuk StudyFlow' },
+                { src: 'assets/projects/work-flow/sign-up.png', alt: 'Halaman pembuatan akun StudyFlow' },
+                { src: 'assets/projects/work-flow/new-task.png', alt: 'Form untuk membuat tugas baru' }
+            ]
         }
     ];
 
