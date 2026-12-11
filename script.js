@@ -335,10 +335,6 @@
             role: 'Pengembangan alur marketplace, antarmuka responsif, dan integrasi fitur pemesanan.',
             github: '', demo: '',
             images: [
-                { src: 'assets/projects/camrent/sony-a7iii.jpg', alt: 'Foto produk kamera Sony A7 III pada CamRent' },
-                { src: 'assets/projects/camrent/canon-eos-r6.jpg', alt: 'Foto produk kamera Canon EOS R6 pada CamRent' },
-                { src: 'assets/projects/camrent/dji-rs3-gimbal.jpg', alt: 'Foto produk DJI RS3 gimbal pada CamRent' },
-                { src: 'assets/projects/camrent/rode-ntg5.jpg', alt: 'Foto produk mikrofon RODE NTG5 pada CamRent' },
                 { src: 'assets/projects/camrent/beranda.png', alt: 'Halaman beranda CamRent dengan rekomendasi alat kreatif yang sedang tren' },
                 { src: 'assets/projects/camrent/katalog.png', alt: 'Katalog alat sewa dengan pencarian, filter kategori, dan daftar produk' },
                 { src: 'assets/projects/camrent/katalog-lanjutan.png', alt: 'Kartu produk katalog CamRent dengan harga, stok, dan aksi penyewaan' },
