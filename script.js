@@ -332,7 +332,7 @@
             longDescription: 'Platform marketplace berbasis Laravel yang membantu pengguna menemukan peralatan kreatif, melihat spesifikasi dan harga, melakukan pemesanan, mengelola keranjang, dan mendapatkan bantuan melalui fitur chat.',
             technologies: ['Laravel', 'PHP', 'Blade', 'MySQL', 'Tailwind CSS', 'JavaScript'],
             features: ['Marketplace peralatan kreatif', 'Pencarian dan filter produk', 'Detail produk dan spesifikasi', 'Keranjang dan pemesanan', 'Dashboard mitra dan pelanggan', 'Chat layanan pelanggan', 'Rekomendasi dan metode pembayaran'],
-            role: 'Pengembangan alur marketplace, antarmuka responsif, dan integrasi fitur pemesanan.',
+            role: 'Full- stack developer dan mengintegrasikan ai lokal pada live chat.',
             github: '', demo: '',
             images: [
                 { src: 'assets/projects/camrent/beranda.png', alt: 'Halaman beranda CamRent dengan rekomendasi alat kreatif yang sedang tren' },
@@ -343,24 +343,6 @@
                 { src: 'assets/projects/camrent/daftar-mitra.png', alt: 'Formulir pendaftaran mitra penyewaan alat CamRent' },
                 { src: 'assets/projects/camrent/bantuan.png', alt: 'Halaman pengaduan pelanggan, live chat, dan riwayat tiket bantuan' },
                 { src: 'assets/projects/camrent/masuk.png', alt: 'Halaman masuk dan pendaftaran akun pelanggan CamRent' }
-            ]
-        },
-        {
-            id: 'siventus',
-            title: 'SIVENTUS',
-            category: 'webapp',
-            categoryLabel: 'Web Application',
-            description: 'Sistem manajemen event kampus untuk pendaftaran, kategori sesi, pembayaran, dan dashboard.',
-            longDescription: 'Aplikasi Laravel untuk mengelola event kampus, sesi, kategori peserta, pendaftaran, pembayaran, data peserta, panitia, serta dashboard admin.',
-            technologies: ['Laravel', 'PHP', 'Blade', 'MySQL', 'Bootstrap', 'JavaScript'],
-            features: ['Landing page dan daftar event', 'Pendaftaran peserta', 'Pilih kategori dan sesi', 'Cek status pendaftaran', 'Pembayaran', 'Dashboard panitia', 'Pengelolaan event, admin, panitia, dan peserta'],
-            role: 'Pengembangan full-stack, pembuatan dashboard, dan implementasi alur pendaftaran event.',
-            github: '', demo: '',
-            images: [
-                { src: 'assets/projects/siventus/landing-page.png', alt: 'Tampilan landing page SIVENTUS' },
-                { src: 'assets/projects/siventus/dashboard.png', alt: 'Tampilan dashboard panitia SIVENTUS' },
-                { src: 'assets/projects/siventus/pendaftaran.png', alt: 'Tampilan pendaftaran peserta SIVENTUS' },
-                { src: 'assets/projects/siventus/status.png', alt: 'Tampilan cek status pendaftaran SIVENTUS' }
             ]
         },
         {
