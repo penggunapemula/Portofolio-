@@ -425,7 +425,9 @@ section { padding: var(--space-2xl) 0; position: relative; }
 .project-filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: var(--space-lg); }
 .filter-btn { padding: 10px 22px; border-radius: var(--radius-full); border: 1px solid var(--border-color); background: transparent; color: var(--text-secondary); cursor: pointer; font-family: var(--font-primary); font-weight: var(--fw-medium); font-size: 0.9rem; transition: all var(--duration-fast) var(--ease-in-out); }
 .filter-btn:hover, .filter-btn.active { background: var(--accent-1); color: #0f172a; border-color: var(--accent-1); }
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-md); }
+.projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.projects-grid.result-one { grid-template-columns: minmax(0, 380px); justify-content: center; }
+.projects-grid.result-two { grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; }
 .project-card { background: var(--bg-card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; transition: all var(--duration-normal) var(--ease-out-expo); display: flex; flex-direction: column; }
 .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-elevated); border-color: var(--accent-1); }
 .project-card.hidden { display: none; }
@@ -524,7 +526,9 @@ footer .heart { color: #ef4444; animation: heartbeat 1.2s ease-in-out infinite; 
     .hamburger { display: flex; z-index: var(--z-modal); }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
     .hero-content h1 { font-size: 2rem; }
-    .projects-grid { grid-template-columns: 1fr; }
+    .projects-grid,
+    .projects-grid.result-one,
+    .projects-grid.result-two { grid-template-columns: 1fr; justify-content: stretch; }
     #backToTop { bottom: 20px; right: 20px; width: 40px; height: 40px; font-size: 0.9rem; }
     .about-image-wrapper { aspect-ratio: 1 / 1; max-width: 320px; margin: 0 auto; }
     .about-stats { justify-content: center; }

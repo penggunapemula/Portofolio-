@@ -492,6 +492,17 @@
     renderProjects();
 
     // ========== PROJECT FILTER ==========
+    function updateProjectGridLayout() {
+        const visibleCount = [...projectsGrid.querySelectorAll('.project-card')]
+            .filter(card => !card.classList.contains('hidden')).length;
+
+        projectsGrid.classList.remove('result-one', 'result-two');
+        if (visibleCount === 1) projectsGrid.classList.add('result-one');
+        if (visibleCount === 2) projectsGrid.classList.add('result-two');
+    }
+
+    updateProjectGridLayout();
+
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
@@ -501,6 +512,7 @@
                 const shouldShow = filter === 'all' || card.dataset.category === filter;
                 card.classList.toggle('hidden', !shouldShow);
             });
+            updateProjectGridLayout();
         });
     });
 
