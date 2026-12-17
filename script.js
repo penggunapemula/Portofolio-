@@ -254,6 +254,26 @@
     // ========== PROJECTS ==========
     const projects = [
         {
+            id: 'sivenpus',
+            title: 'Sivenpus',
+            category: 'uiux',
+            categoryLabel: 'UI/UX Design',
+            description: 'Desain sistem informasi event kampus untuk admin, panitia, dan peserta publik.',
+            longDescription: 'Sivenpus adalah desain UI/UX sistem manajemen event kampus yang mencakup landing page publik, pendaftaran peserta, autentikasi, dashboard panitia, pengelolaan peserta, serta dashboard administrator dalam satu alur yang konsisten.',
+            technologies: ['Figma', 'UI/UX', 'Landing Page', 'Dashboard', 'Design System'],
+            features: ['Landing page dan informasi event', 'Pendaftaran peserta publik', 'Login dan registrasi pengguna', 'Dashboard administrator', 'Dashboard dan rekap panitia', 'Pengelolaan serta filter data peserta', 'Navigasi berbasis peran', 'Tampilan responsif dan konsisten'],
+            role: 'Merancang alur pengguna, struktur halaman, wireframe, dan antarmuka visual untuk seluruh role.',
+            github: '', demo: '',
+            images: [
+                { src: 'assets/projects/sivenpus/landing-page.png', alt: 'Landing page dan informasi event Sivenpus' },
+                { src: 'assets/projects/sivenpus/public-pendaftaran.png', alt: 'Formulir pendaftaran peserta publik Sivenpus' },
+                { src: 'assets/projects/sivenpus/login-register.png', alt: 'Halaman login dan registrasi Sivenpus' },
+                { src: 'assets/projects/sivenpus/panitia-dashboard.png', alt: 'Dashboard panitia Sivenpus' },
+                { src: 'assets/projects/sivenpus/panitia-data-peserta.png', alt: 'Halaman data peserta panitia Sivenpus' },
+                { src: 'assets/projects/sivenpus/admin-dashboard.png', alt: 'Dashboard administrator Sivenpus' }
+            ]
+        },
+        {
             id: 'sistem-informasi-mahasiswa',
             title: 'Sistem Informasi Mahasiswa',
             category: 'webapp',
