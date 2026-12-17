@@ -524,14 +524,37 @@ footer .heart { color: #ef4444; animation: heartbeat 1.2s ease-in-out infinite; 
     .nav-links.active { transform: translateX(0); }
     .nav-links a { font-size: 1.3rem; padding: 12px 24px; }
     .hamburger { display: flex; z-index: var(--z-modal); }
+    .container { padding-inline: 16px; }
+    section { padding: 4rem 0; }
+    .navbar { width: calc(100% - 24px); top: 12px; padding: 8px 12px; }
+    .glass-logo { width: 48px; height: 48px; }
+    .section-title { font-size: 2rem; line-height: 1.15; }
+    .hero { padding-top: 7.5rem; }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
-    .hero-content h1 { font-size: 2rem; }
+    .hero-content h1 { font-size: clamp(2.1rem, 10vw, 2.8rem); line-height: 1.08; }
+    .hero-subtitle { font-size: 0.95rem; }
+    .hero-cta { flex-wrap: wrap; gap: 10px; }
+    .hero-cta .btn { width: 100%; justify-content: center; }
     .projects-grid,
     .projects-grid.result-one,
     .projects-grid.result-two { grid-template-columns: 1fr; justify-content: stretch; }
     #backToTop { bottom: 20px; right: 20px; width: 40px; height: 40px; font-size: 0.9rem; }
     .about-image-wrapper { aspect-ratio: 1 / 1; max-width: 320px; margin: 0 auto; }
-    .about-stats { justify-content: center; }
+    .about-stats { justify-content: space-around; gap: 20px; }
+    .stat-number { font-size: 1.75rem; }
+    .stat-label { font-size: 0.75rem; }
+    .experience-glass-grid { gap: 2.5rem; }
+    .certificate-column { min-width: 0; }
+    .deck-wrap { width: 100%; padding: 0; }
+    .deck { width: calc(100% - 24px); max-width: 300px; }
+    .dcard figcaption { inset: auto 8px 8px; padding: 8px 10px; border-radius: 12px; }
+    .dcard figcaption b { font-size: 0.78rem; }
+    .dcard figcaption span { font-size: 0.68rem; }
+    .deck-ctrl { width: 100%; justify-content: center; flex-wrap: wrap; }
+    .deck-ctrl .glass-btn { padding: 10px 14px; font-size: 0.78rem; }
+    .deck-hint { text-align: center; font-size: 0.72rem; }
+    .project-filters { gap: 8px; }
+    .filter-btn { padding: 8px 12px; font-size: 0.78rem; }
     .project-carousel { height: 210px; }
     .project-modal { padding: 10px; }
     .project-modal-card { max-height: calc(100vh - 20px); }

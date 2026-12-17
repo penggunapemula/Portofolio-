@@ -29,8 +29,13 @@
 
         // Posisi kartu ke-i dalam tumpukan
         const poseOf = (i) => {
-            const tilt = (i % 2 ? 1 : -1) * i * 2.6;
-            return `translate(${i * 16}px, ${i * -12}px) rotate(${tilt}deg) scale(${1 - i * 0.05})`;
+            const compact = innerWidth <= 768;
+            const x = compact ? i * 8 : i * 16;
+            const y = compact ? i * -7 : i * -12;
+            const tiltValue = compact ? i * 1.8 : i * 2.6;
+            const scaleValue = compact ? i * 0.04 : i * 0.05;
+            const tilt = (i % 2 ? 1 : -1) * tiltValue;
+            return `translate(${x}px, ${y}px) rotate(${tilt}deg) scale(${1 - scaleValue})`;
         };
 
         // Terapkan posisi + perbarui teks counter & tombol "Lihat penuh"
@@ -146,6 +151,7 @@
 
         $('#deckShuffle').addEventListener('click', shuffle);
         layout();
+        addEventListener('resize', layout);
     }
 
     /* ==========================================================
