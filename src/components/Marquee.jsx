@@ -25,7 +25,7 @@ function Row({ items, direction, visible }) {
         {(reduced ? [0] : [0, 1]).map((copy) => (
           <ul key={copy} aria-hidden={copy === 1 || undefined} className={reduced ? 'flex flex-wrap justify-center' : ''}>
             {items.map((name) => (
-              <li key={name} className="px-5 text-[clamp(1.25rem,2.6vw,2.25rem)] font-medium whitespace-nowrap text-muted/70 transition-colors hover:text-violet md:px-8">{name}</li>
+              <li key={name} className="px-5 text-[clamp(1.25rem,2.6vw,2.25rem)] font-medium whitespace-nowrap text-muted/70 transition-colors hover:text-accent md:px-8">{name}</li>
             ))}
           </ul>
         ))}

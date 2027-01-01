@@ -8,7 +8,7 @@ const initial = () => {
     const saved = localStorage.getItem('theme')
     if (saved) return saved === 'dark'
   } catch { /* mode privat */ }
-  return matchMedia('(prefers-color-scheme: dark)').matches
+  return true
 }
 
 export default function ThemeToggle() {
@@ -17,7 +17,7 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0e0b22' : '#f3f1fc')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0a0c12' : '#f4f3fa')
   }, [dark])
 
   const toggle = (e) => {
@@ -37,7 +37,7 @@ export default function ThemeToggle() {
 
   const label = lang === 'id' ? (dark ? 'Mode terang' : 'Mode gelap') : dark ? 'Light mode' : 'Dark mode'
   return (
-    <button type="button" onClick={toggle} aria-label={label} className="grid size-11 place-items-center rounded-full text-ink hover:text-violet">
+    <button type="button" onClick={toggle} aria-label={label} className="grid size-11 place-items-center rounded-full text-ink hover:text-accent">
       {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
     </button>
   )

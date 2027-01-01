@@ -8,6 +8,7 @@ import { EASE, SPRING, Magnetic } from './ui.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 
 const IDS = ['home', 'about', 'projects', 'certificates', 'contact']
+// Pil kaca sembunyi saat scroll turun, muncul lagi saat naik.
 const ICONS = { home: Home, about: UserRound, projects: FolderKanban, certificates: Award, contact: Mail }
 
 export default function Navbar({ ready }) {
@@ -15,13 +16,17 @@ export default function Navbar({ ready }) {
   const active = useActiveSection(IDS)
   const [solid, setSolid] = useState(false)
   const [compact, setCompact] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [expanded, setExpanded] = useState(false)
-  const { scrollY } = useScroll()
+  const { scrollY, scrollYProgress } = useScroll()
   useMotionValueEvent(scrollY, 'change', (y) => {
     setSolid(y > 24)
     const delta = y - scrollY.getPrevious()
     // Seperti iOS 26: tab bar menyusut saat menggulir ke bawah.
-    if (Math.abs(delta) > 2) setCompact(delta > 0 && y > 300)
+    if (Math.abs(delta) > 2) {
+      setCompact(delta > 0 && y > 300)
+      setHidden(delta > 0 && y > 300)
+    }
   })
 
   // Intro: pil hanya menampilkan "Beranda", lalu melebar.
@@ -44,10 +49,12 @@ export default function Navbar({ ready }) {
       <motion.header
         className="fixed inset-x-0 top-0 z-40 pt-3"
         initial={{ y: -80 }}
-        animate={ready ? { y: 0 } : {}}
-        transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
+        animate={ready ? { y: hidden ? -88 : 0 } : {}}
+        onFocusCapture={() => setHidden(false)}
+        transition={{ duration: 0.4, ease: EASE }}
       >
-        <div className={`wrap flex h-16 items-center justify-between gap-3 rounded-full pr-2 pl-5 transition-shadow ${solid ? 'glass' : ''}`}>
+        <div className={`wrap relative flex h-16 items-center justify-between gap-3 rounded-full pr-2 pl-5 ${solid ? 'glass' : 'border border-transparent'}`}>
+          <motion.span aria-hidden="true" className="absolute inset-x-8 -bottom-px h-0.5 origin-left rounded-full bg-gradient-to-r from-violet via-coral to-amber" style={{ scaleX: scrollYProgress }} />
           <button type="button" onClick={() => go('home')} className="min-h-11 font-display text-base tracking-tight" aria-label={`${profile.logo.join(' ')}, ${t.nav.home}`}>
             <span className="font-light">{profile.logo[0]}</span><b className="text-sunset font-bold">{profile.logo[1]}</b>
           </button>
@@ -61,9 +68,9 @@ export default function Navbar({ ready }) {
                       href={`#${id}`}
                       onClick={(e) => { e.preventDefault(); go(id) }}
                       aria-current={active === id ? 'location' : undefined}
-                      className={`relative block rounded-full px-4 py-2 text-xs whitespace-nowrap transition-colors ${active === id ? 'text-white' : 'text-ink hover:text-violet'}`}
+                      className={`relative block rounded-full px-4 py-2 text-xs whitespace-nowrap transition-colors ${active === id ? 'text-white' : 'text-ink hover:text-accent'}`}
                     >
-                      {active === id && <motion.span layoutId="nav-marker" className="absolute inset-0 rounded-full bg-gradient-to-r from-violet to-plum shadow-[inset_0_1px_1px_rgb(255_255_255/0.5),0_6px_16px_rgb(112_55_200/0.35)]" transition={SPRING} />}
+                      {active === id && <motion.span layoutId="nav-marker" className="absolute inset-0 rounded-full bg-gradient-to-r from-[#5b46e0] to-[#a83f8f]" transition={SPRING} />}
                       <span className="relative">{t.nav[id]}</span>
                     </a>
                   </motion.li>
@@ -94,8 +101,8 @@ export default function Navbar({ ready }) {
             const Icon = ICONS[id]
             return (
               <motion.li layout="position" key={id} className="flex-1">
-                <button type="button" onClick={() => go(id)} aria-label={t.nav[id]} aria-current={active === id ? 'location' : undefined} className={`relative flex min-h-12 w-full flex-col items-center justify-center rounded-full ${active === id ? 'text-violet' : 'text-ink'}`}>
-                  {active === id && <motion.span layoutId="tab-marker" className="absolute inset-0 rounded-full bg-violet/14 shadow-[inset_0_1px_1px_#fff]" transition={SPRING} />}
+                <button type="button" onClick={() => go(id)} aria-label={t.nav[id]} aria-current={active === id ? 'location' : undefined} className={`relative flex min-h-12 w-full flex-col items-center justify-center rounded-full ${active === id ? 'text-accent' : 'text-ink'}`}>
+                  {active === id && <motion.span layoutId="tab-marker" className="absolute inset-0 rounded-full bg-violet/20" transition={SPRING} />}
                   <Icon size={19} aria-hidden="true" className="relative" />
                   {!compact && <span className="relative text-[0.625rem] leading-tight font-medium">{t.nav[id]}</span>}
                 </button>

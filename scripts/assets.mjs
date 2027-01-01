@@ -36,6 +36,10 @@ const flags = {
   ctaBg: existsSync('public/images/cta-bg.jpg'),
   cv: existsSync('public/cv.pdf'),
   profile: { width: profile.width, height: profile.height },
+  pose2: existsSync('public/images/profile-2.png'),
+  gallery: existsSync('public/images/galeri')
+    ? readdirSync('public/images/galeri').filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).map((f) => `/images/galeri/${encodeURIComponent(f)}`)
+    : [],
 }
 writeFileSync('src/data/media.generated.js', `// Dibuat otomatis oleh scripts/assets.mjs\nexport default ${JSON.stringify(flags)}\n`)
 

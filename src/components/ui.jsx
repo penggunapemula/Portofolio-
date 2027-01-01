@@ -3,34 +3,8 @@ import { motion, useMotionValue, useSpring } from 'motion/react'
 import { useFinePointer, useReduced } from '../hooks/useMedia.js'
 import { useLang } from '../hooks/useLang.jsx'
 
-export const EASE = [0.22, 1, 0.36, 1]
+export const EASE = [0.16, 1, 0.3, 1]
 export const SPRING = { type: 'spring', stiffness: 260, damping: 28 }
-
-export function Reveal({ children, delay = 0, className, as = 'div' }) {
-  const Tag = motion[as]
-  return (
-    <Tag
-      className={className}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-      transition={{ duration: 0.7, ease: EASE, delay }}
-    >
-      {children}
-    </Tag>
-  )
-}
-
-// Judul dua baris di kiri, paragraf kecil di kanan.
-export function SectionHeader({ title, text, middle, id }) {
-  return (
-    <Reveal className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-center md:justify-between md:gap-8">
-      <h2 id={id} className="max-w-[17ch] text-title font-normal tracking-tight">{title}</h2>
-      {middle}
-      {text && <p className="max-w-[34ch] text-sm text-muted">{text}</p>}
-    </Reveal>
-  )
-}
 
 // Tombol yang sedikit "tertarik" kursor (maks. 6 px).
 export function Magnetic({ children, className }) {

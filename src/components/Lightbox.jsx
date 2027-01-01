@@ -4,9 +4,10 @@ import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react'
 import certificates from '../data/certificates.js'
 import { useLang } from '../hooks/useLang.jsx'
 import Dialog from './Dialog.jsx'
+import { RolePill } from '../sections/Certificates.jsx'
 
 export default function Lightbox({ index, onChange, onClose }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const c = t.certs
   const [zoom, setZoom] = useState(false)
   const cert = certificates[index]
@@ -21,12 +22,12 @@ export default function Lightbox({ index, onChange, onClose }) {
       className="on-dark flex h-[100dvh] w-full flex-col p-4 text-white"
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="min-w-0 text-sm"><b className="block truncate font-medium">{cert.name}</b><span className="text-white/65">{cert.issuer}, {cert.year}</span></p>
+        <p className="min-w-0 text-sm"><b className="block truncate font-medium">{cert.name}</b><span className="text-white/65">{cert.issuer}, {cert.date[lang]}</span><span className="mt-1 block"><RolePill role={cert.role} /></span></p>
         <div className="flex gap-2">
-          <button type="button" className="round bg-white/15!" onClick={() => setZoom((z) => !z)} aria-label={zoom ? c.zoomOut : c.zoomIn} aria-pressed={zoom}>
+          <button type="button" className="round bg-white/15! text-white!" onClick={() => setZoom((z) => !z)} aria-label={zoom ? c.zoomOut : c.zoomIn} aria-pressed={zoom}>
             {zoom ? <ZoomOut size={18} aria-hidden="true" /> : <ZoomIn size={18} aria-hidden="true" />}
           </button>
-          <button type="button" data-autofocus className="round bg-white! text-ink!" onClick={onClose} aria-label={t.close}><X size={18} aria-hidden="true" /></button>
+          <button type="button" data-autofocus className="round bg-white! text-black!" onClick={onClose} aria-label={t.close}><X size={18} aria-hidden="true" /></button>
         </div>
       </div>
       <div data-lenis-prevent className="my-4 min-h-0 flex-1 overflow-auto" onClick={() => setZoom((z) => !z)}>
@@ -40,8 +41,8 @@ export default function Lightbox({ index, onChange, onClose }) {
         />
       </div>
       <div className="flex justify-center gap-3">
-        <button type="button" className="round bg-white/15!" onClick={() => go(-1)} aria-label={c.prev}><ChevronLeft size={18} aria-hidden="true" /></button>
-        <button type="button" className="round bg-white/15!" onClick={() => go(1)} aria-label={c.next}><ChevronRight size={18} aria-hidden="true" /></button>
+        <button type="button" className="round bg-white/15! text-white!" onClick={() => go(-1)} aria-label={c.prev}><ChevronLeft size={18} aria-hidden="true" /></button>
+        <button type="button" className="round bg-white/15! text-white!" onClick={() => go(1)} aria-label={c.next}><ChevronRight size={18} aria-hidden="true" /></button>
       </div>
     </Dialog>
   )

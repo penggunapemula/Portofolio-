@@ -1,6 +1,6 @@
 # Portofolio I Gede Andhika Pratama
 
-React + Vite + Tailwind CSS + Motion + Lenis.
+React + Vite + Tailwind CSS + Motion + GSAP (ScrollTrigger, SplitText) + Lenis.
 
 ## Menjalankan di komputer
 
@@ -42,8 +42,8 @@ Jika muncul "gagal menjawab", cek **Logs** di Vercel. Nama model bisa berubah; g
 | Yang diganti | Caranya |
 | --- | --- |
 | Foto profil | Timpa `assets-src/profile.png` (PNG transparan) |
-| Foto latar hero | Taruh `public/images/hero-bg.jpg` (lanskap, lebar ±2400 px) |
-| Foto bagian kontak | Taruh `public/images/cta-bg.jpg` |
+| Pose kedua di section Tentang | Taruh `public/images/profile-2.png` (PNG transparan, rasio sama dengan foto utama) |
+| Foto kegiatan untuk "Di balik setiap karya" | Taruh di `public/images/galeri/` (PNG/JPG/WebP) |
 | CV | Taruh `public/cv.pdf`, tombol "Unduh CV" muncul otomatis |
 | Gambar project | `assets-src/projects/<id>/nama-file.png` |
 | Sertifikat | `assets-src/certificates/<id>.png`, lalu tambah di `src/data/certificates.js` |
@@ -58,4 +58,4 @@ Gambar Open Graph dan ikon sentuh dibuat sekali; hapus `public/og.png` untuk mem
 ## Fitur
 
 Filter, pencarian, dan urutan project; modal project dengan URL sendiri (`#project/camrent`);
-lightbox sertifikat; command palette (Ctrl/Cmd + K); bahasa ID/EN; mode terang/gelap (mengikuti perangkat, bisa diganti); menghormati `prefers-reduced-motion`.
+lightbox sertifikat; hero potret kode dengan lensa X-ray; section sticky yang digerakkan scroll (layar ≥1024×640); command palette (Ctrl/Cmd + K); bahasa ID/EN; mode gelap (bawaan) dan terang; menghormati `prefers-reduced-motion`.

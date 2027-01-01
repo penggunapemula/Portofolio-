@@ -5,9 +5,6 @@ import certificates from '../src/data/certificates.js'
 import experiences from '../src/data/experiences.js'
 import { backendLevel, frontend } from '../src/data/skills.js'
 
-// Catatan agar AI tidak salah membaca judul sertifikat.
-const notes = { 'logic-2026': 'peran Andhika pada sertifikat ini: Peserta, bukan panitia' }
-
 const facts = [
   `Nama: ${profile.name} (panggilan ${profile.nickname}). ${profile.headline.id}. Lokasi: ${profile.location}.`,
   `Tentang: ${profile.about.id.join(' ')}`,
@@ -16,7 +13,7 @@ const facts = [
   `Keahlian (skala 1-5): ${[...frontend, backendLevel].map((s) => `${s.name} ${s.level}`).join(', ')}.`,
   'Project:',
   ...projects.map((p) => `- ${p.title} [${categoryName[p.category]}]: ${p.description.id} Peran: ${p.role.id} Teknologi: ${p.tech.join(', ')}.`),
-  `Sertifikat: ${certificates.map((c) => `${c.name} (${c.issuer}, ${c.year}${notes[c.id] ? `; ${notes[c.id]}` : ''})`).join('; ')}.`,
+  `Sertifikat: ${certificates.map((c) => `${c.name}${c.event && c.event !== c.name ? `, acara ${c.event}` : ''} (penyelenggara ${c.issuer}; tanggal ${c.date.id}; peran Andhika: ${c.role.id})`).join('; ')}.`,
 ].join('\n')
 
 export const systemPrompt = (lang) => `Kamu asisten AI di website portofolio ${profile.name}. Kamu bukan Andhika; sebut dia sebagai orang ketiga.

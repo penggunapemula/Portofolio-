@@ -1,5 +1,5 @@
-import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react'
-import { AnimatePresence, LayoutGroup, MotionConfig, motion, useScroll } from 'motion/react'
+import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react'
 import projects from './data/projects.js'
 import { canonical } from './data/skills.js'
 import profile from './data/profile.js'
@@ -12,11 +12,12 @@ import Preloader from './components/Preloader.jsx'
 import Marquee from './components/Marquee.jsx'
 import Cursor from './components/Cursor.jsx'
 import Assistant from './components/Assistant.jsx'
-import Hero from './sections/Hero.jsx'
-import About from './sections/About.jsx'
+import { ScrollTrigger } from './lib/gsap.js'
+import Opening from './sections/Opening.jsx'
+import Showcase from './sections/Showcase.jsx'
 import Projects from './sections/Projects.jsx'
 import Skills from './sections/Skills.jsx'
-import Experience from './sections/Experience.jsx'
+import Journey from './sections/Journey.jsx'
 import Certificates from './sections/Certificates.jsx'
 import Contact from './sections/Contact.jsx'
 import Footer from './sections/Footer.jsx'
@@ -25,6 +26,8 @@ const loadModal = () => import('./components/ProjectModal.jsx')
 const ProjectModal = lazy(loadModal)
 const Lightbox = lazy(() => import('./components/Lightbox.jsx'))
 const CommandPalette = lazy(() => import('./components/CommandPalette.jsx'))
+const DesignWall = lazy(() => import('./sections/DesignWall.jsx'))
+const Trail = lazy(() => import('./sections/Trail.jsx'))
 
 const emptyFilters = { category: 'all', tech: 'all', sort: 'default', keyword: '' }
 
@@ -48,8 +51,25 @@ export default function App() {
   const [palette, setPalette] = useState(false)
   const [toast, setToast] = useState('')
   const modal = useHashProject()
-  const { scrollYProgress } = useScroll()
   useLenis(!reduced)
+
+  const firstVisit = useRef(intro)
+  const main = useRef(null)
+
+  // Posisi trigger dihitung ulang setelah font/gambar dimuat dan saat tinggi halaman berubah.
+  useEffect(() => {
+    let timer = 0
+    let height = 0
+    const refresh = () => { clearTimeout(timer); timer = setTimeout(() => ScrollTrigger.refresh(), 200) }
+    const observer = new ResizeObserver(([entry]) => {
+      const next = Math.round(entry.contentRect.height)
+      if (next !== height) { height = next; refresh() }
+    })
+    observer.observe(main.current)
+    document.fonts?.ready.then(refresh)
+    window.addEventListener('load', refresh)
+    return () => { clearTimeout(timer); observer.disconnect(); window.removeEventListener('load', refresh) }
+  }, [])
 
   const finishIntro = useCallback(() => {
     try { sessionStorage.setItem('intro', '1') } catch { /* mode privat */ }
@@ -115,27 +135,27 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <a href="#konten" onClick={(e) => { e.preventDefault(); document.getElementById('konten').focus(); scrollToId('about') }} className="btn fixed top-3 left-3 z-[90] -translate-y-24 focus:translate-y-0">{t.skip}</a>
+      <a href="#konten" onClick={(e) => { e.preventDefault(); document.getElementById('konten').focus(); scrollToId('about') }} className="btn fixed! top-3 left-3 z-[90] -translate-y-24 focus:translate-y-0">{t.skip}</a>
       <AnimatePresence>{intro && <Preloader key="preloader" onDone={finishIntro} />}</AnimatePresence>
-      <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-violet via-coral to-amber" style={{ scaleX: scrollYProgress }} />
+      <div className="backdrop" aria-hidden="true"><i /><i /><i /></div>
+      <div className="grain" aria-hidden="true" />
 
-      <div className="grain">
+      <div>
         <Navbar ready={!intro} />
         <LayoutGroup>
-          <main className={`lang-fade ${fading ? 'opacity-0' : 'opacity-100'}`}>
-            <Hero ready={!intro} />
-            <div id="konten" tabIndex={-1} className="relative isolate z-10 rounded-t-panel bg-paper outline-none">
-              <div className="aurora" aria-hidden="true"><i /><i /><i /><i /></div>
-              <About filters={filters} setFilters={setFilters} count={results.length} onOpen={modal.open} />
-              <Marquee />
-              <Projects results={results} onOpen={modal.open} onReset={() => setFilters(emptyFilters)} preload={loadModal} />
-              <Skills onPick={pickTech} />
-              <Experience />
-              <Certificates onView={setCert} paused={cert !== null} />
-              <Contact onCopy={copy} />
-              <Footer onOpen={modal.open} />
-            </div>
+          <main ref={main} id="konten" tabIndex={-1} className={`lang-fade outline-none ${fading ? 'opacity-0' : 'opacity-100'}`}>
+            <Opening ready={!intro} firstVisit={firstVisit.current} />
+            <Skills onPick={pickTech} />
+            <Marquee />
+            <Showcase onOpen={modal.open} />
+            <Projects results={results} filters={filters} setFilters={setFilters} onOpen={modal.open} onReset={() => setFilters(emptyFilters)} preload={loadModal} />
+            <Suspense fallback={<div className="h-screen" />}><DesignWall onOpen={modal.open} /></Suspense>
+            <Journey />
+            <Certificates onView={setCert} />
+            <Suspense fallback={<div className="h-screen" />}><Trail /></Suspense>
+            <Contact onCopy={copy} />
           </main>
+          <Footer onOpen={modal.open} />
           <Suspense fallback={null}>
             <AnimatePresence>
               {modal.id && <ProjectModal key="project" id={modal.id} onOpen={modal.open} onClose={modal.close} />}
@@ -158,7 +178,7 @@ export default function App() {
       <div role="status" className="pointer-events-none fixed inset-x-0 bottom-28 z-[95] lg:bottom-6 flex justify-center px-4">
         <AnimatePresence>
           {toast && (
-            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-full bg-violet px-5 py-3 text-xs text-white">{toast}</motion.p>
+            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-full bg-[#5b46e0] px-5 py-3 text-xs text-white">{toast}</motion.p>
           )}
         </AnimatePresence>
       </div>

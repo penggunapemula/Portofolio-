@@ -59,7 +59,7 @@ export default function Footer({ onOpen }) {
 
       <div className="wrap mt-10 flex items-center justify-between gap-4 border-t border-line py-4">
         <p className="text-xs text-muted">© {new Date().getFullYear()} {profile.name}. {f.rights}</p>
-        <button type="button" onClick={() => scrollToId('home')} aria-label={f.top} className="grid size-12 shrink-0 place-items-center glass rounded-full">
+        <button type="button" onClick={() => scrollToId('home')} aria-label={f.top} className="glass grid size-12 shrink-0 place-items-center rounded-full">
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
             <motion.circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" strokeWidth="2" style={{ pathLength: scrollYProgress }} />
           </svg>
@@ -67,16 +67,17 @@ export default function Footer({ onOpen }) {
         </button>
       </div>
 
+      {/* Nama raksasa naik per huruf */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none -mb-[4.2vw] flex justify-center font-display text-[20.5vw] leading-none font-bold tracking-[-0.04em] text-violet/[0.11] select-none"
+        className="pointer-events-none -mb-[2vw] flex justify-center overflow-hidden pt-6 font-display text-[19vw] leading-[0.9] font-extrabold tracking-[-0.055em] select-none"
         initial="hidden"
         whileInView="shown"
         viewport={{ once: true, amount: 0.3 }}
         transition={{ staggerChildren: 0.06 }}
       >
         {[...mark].map((letter, i) => (
-          <motion.span key={i} variants={{ hidden: { y: '60%', opacity: 0 }, shown: { y: '0%', opacity: 1 } }} transition={{ duration: 0.8, ease: EASE }}>{letter}</motion.span>
+          <motion.span key={i} className="bg-gradient-to-b from-violet/60 to-coral/10 bg-clip-text text-transparent" variants={{ hidden: { y: '100%' }, shown: { y: '0%' } }} transition={{ duration: 0.8, ease: EASE }}>{letter}</motion.span>
         ))}
       </motion.div>
     </footer>

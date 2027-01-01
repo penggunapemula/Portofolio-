@@ -35,7 +35,7 @@ export default function CommandPalette({ onClose, onOpen, onCopyEmail }) {
 
   return (
     <Dialog label={p.label} onClose={onClose} overlay="bg-black/40 items-start! pt-[12vh]" className="w-[min(560px,92vw)]">
-      <motion.div initial={{ y: -12, scale: 0.98 }} animate={{ y: 0, scale: 1 }} transition={{ ease: EASE }} className="card overflow-hidden">
+      <motion.div initial={{ y: -12, scale: 0.98 }} animate={{ y: 0, scale: 1 }} transition={{ ease: EASE }} className="card solid overflow-hidden">
         <input
           data-autofocus
           value={query}
@@ -51,7 +51,7 @@ export default function CommandPalette({ onClose, onOpen, onCopyEmail }) {
         />
         <ul id="command-list" role="listbox" data-lenis-prevent className="max-h-[50vh] overflow-y-auto p-2">
           {list.map((c, i) => (
-            <li key={c.key} id={`command-${c.key}`} role="option" aria-selected={i === current} onPointerMove={() => setSelected(i)} onClick={() => run(c)} className={`cursor-pointer rounded-field px-3 py-3 text-sm ${i === current ? 'bg-ink text-white' : ''}`}>
+            <li key={c.key} id={`command-${c.key}`} role="option" aria-selected={i === current} onPointerMove={() => setSelected(i)} onClick={() => run(c)} className={`cursor-pointer rounded-field px-3 py-3 text-sm ${i === current ? 'bg-violet/25' : ''}`}>
               {c.label}
             </li>
           ))}

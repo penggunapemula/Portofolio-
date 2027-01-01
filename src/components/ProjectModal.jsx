@@ -41,7 +41,7 @@ export default function ProjectModal({ id, onOpen, onClose }) {
       onClose={onClose}
       onKey={onKey}
       returnFocus={() => document.getElementById(`card-${lastId.current}`)}
-      className="flex h-[100dvh] w-full flex-col overflow-hidden bg-paper/85 backdrop-blur-3xl backdrop-saturate-200 md:h-auto md:max-h-[92dvh] md:w-[min(960px,94vw)] md:rounded-panel"
+      className="flex h-[100dvh] w-full flex-col overflow-hidden border border-line bg-paper md:h-auto md:max-h-[92dvh] md:w-[min(960px,94vw)] md:rounded-panel"
     >
       <div className="flex items-center justify-between gap-3 px-4 py-3 md:px-6">
         <div className="min-w-0">
@@ -73,8 +73,8 @@ export default function ProjectModal({ id, onOpen, onClose }) {
             </motion.div>
             {total > 1 && (
               <>
-                <button type="button" className="round absolute top-1/2 left-2 -translate-y-1/2 bg-white/70!" onClick={() => go(shot - 1)} aria-label={m.prevImage}><ChevronLeft size={18} aria-hidden="true" /></button>
-                <button type="button" className="round absolute top-1/2 right-2 -translate-y-1/2 bg-white/70!" onClick={() => go(shot + 1)} aria-label={m.nextImage}><ChevronRight size={18} aria-hidden="true" /></button>
+                <button type="button" className="round absolute! top-1/2 left-2 -translate-y-1/2" onClick={() => go(shot - 1)} aria-label={m.prevImage}><ChevronLeft size={18} aria-hidden="true" /></button>
+                <button type="button" className="round absolute! top-1/2 right-2 -translate-y-1/2" onClick={() => go(shot + 1)} aria-label={m.nextImage}><ChevronRight size={18} aria-hidden="true" /></button>
               </>
             )}
           </div>
@@ -84,7 +84,7 @@ export default function ProjectModal({ id, onOpen, onClose }) {
           <ul className="mt-3 flex gap-2 overflow-x-auto p-1">
             {project.images.map((image, i) => (
               <li key={image.src} className="shrink-0">
-                <button type="button" onClick={() => go(i)} aria-label={m.image(i + 1)} aria-current={i === shot || undefined} className={`block h-12 w-20 overflow-hidden rounded-lg transition-opacity ${i === shot ? 'ring-2 ring-ink' : 'opacity-55 hover:opacity-100'}`}>
+                <button type="button" onClick={() => go(i)} aria-label={m.image(i + 1)} aria-current={i === shot || undefined} className={`block h-12 w-20 overflow-hidden rounded-lg transition-opacity ${i === shot ? 'ring-2 ring-violet' : 'opacity-55 hover:opacity-100'}`}>
                   <Img src={image.src} alt="" name="" sizes="80px" className="h-full w-full" />
                 </button>
               </li>
