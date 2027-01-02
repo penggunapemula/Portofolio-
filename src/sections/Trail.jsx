@@ -1,4 +1,5 @@
 // Jejak karya: tumpukan gambar yang menyebar ke sekeliling layar saat di-scroll.
+import Title from '../components/Title.jsx'
 import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { X } from 'lucide-react'
@@ -61,7 +62,7 @@ export default function Trail() {
 
   const heading = (
     <>
-      <h2 id="trail-title" className="title mx-auto max-w-[12ch]">{t.trail.title}</h2>
+      <Title id="trail-title" className="mx-auto max-w-[12ch]" text={t.trail.title} />
       <p className="mt-3 text-sm text-muted">{t.trail.text}</p>
     </>
   )

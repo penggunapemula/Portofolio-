@@ -3,7 +3,7 @@ import { useAnimationFrame, useInView } from 'motion/react'
 import { techCounts } from '../data/skills.js'
 import { useReduced } from '../hooks/useMedia.js'
 
-function Row({ items, direction, visible }) {
+function Row({ items, direction, visible, outline }) {
   const ref = useRef(null)
   const offset = useRef(0)
   const speed = useRef(1)
@@ -20,12 +20,12 @@ function Row({ items, direction, visible }) {
   })
 
   return (
-    <div className="overflow-hidden py-2" onPointerEnter={() => (hover.current = true)} onPointerLeave={() => (hover.current = false)}>
+    <div className="overflow-hidden" onPointerEnter={() => (hover.current = true)} onPointerLeave={() => (hover.current = false)}>
       <div ref={ref} className={reduced ? 'flex flex-wrap justify-center' : 'marquee'}>
         {(reduced ? [0] : [0, 1]).map((copy) => (
           <ul key={copy} aria-hidden={copy === 1 || undefined} className={reduced ? 'flex flex-wrap justify-center' : ''}>
             {items.map((name) => (
-              <li key={name} className="px-5 text-[clamp(1.25rem,2.6vw,2.25rem)] font-medium whitespace-nowrap text-muted/70 transition-colors hover:text-accent md:px-8">{name}</li>
+              <li key={name} className={`marquee-word ${outline ? 'marquee-outline' : ''} px-3 text-[clamp(2.25rem,6vw,5.5rem)] whitespace-nowrap md:px-5`}>{name}</li>
             ))}
           </ul>
         ))}
@@ -42,7 +42,7 @@ export default function Marquee() {
   return (
     <div ref={ref} className="py-4 md:py-8">
       <Row items={names.slice(0, half)} direction={1} visible={visible} />
-      <Row items={names.slice(half)} direction={-1} visible={visible} />
+      <Row items={names.slice(half)} direction={-1} visible={visible} outline />
     </div>
   )
 }

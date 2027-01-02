@@ -1,4 +1,5 @@
 // Pengalaman: garis bercahaya dengan titik berjalan dan tahun raksasa seperti odometer.
+import Title from '../components/Title.jsx'
 import { useRef, useState } from 'react'
 import experiences from '../data/experiences.js'
 import { useLang } from '../hooks/useLang.jsx'
@@ -40,7 +41,7 @@ export default function Journey() {
   return (
     <section ref={root} id="experience" aria-labelledby="experience-title" className="section overflow-clip">
       <div className="wrap">
-        <h2 id="experience-title" className="title mb-6 text-center">{t.experience.title}</h2>
+        <Title id="experience-title" className="mb-6 text-center" text={t.experience.title} />
         <Odometer value={year} />
         <div data-list className="relative mt-10">
           <div aria-hidden="true" className="absolute inset-y-0 left-2 w-px bg-line md:left-1/2">

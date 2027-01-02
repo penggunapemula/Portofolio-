@@ -2,8 +2,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, Download } from 'lucide-react'
 import profile from '../data/profile.js'
-import projects from '../data/projects.js'
-import certificates from '../data/certificates.js'
 import experiences from '../data/experiences.js'
 import media from '../data/media.generated.js'
 import { useLang } from '../hooks/useLang.jsx'
@@ -101,7 +99,7 @@ export default function Opening({ ready, firstVisit }) {
 
   // Intro: huruf naik, kode terbang, pemindai, lalu teks.
   useGSAP(() => {
-    if (reduced) { portrait.current?.scan(1); return }
+    if (reduced) { portrait.current?.scan(1); portrait.current?.lens(true); return }
     if (!playIntro.current) { portrait.current?.scan(1); portrait.current?.lens(true); return }
     const q = gsap.utils.selector(root)
     const flight = { t: 0 }
@@ -122,6 +120,11 @@ export default function Opening({ ready, firstVisit }) {
       .from(q('[data-intro="item"]'), { y: 24, opacity: 0, duration: 0.6, stagger: 0.08 }, 1.8)
     root.current.intro = tl
   }, { scope: root, dependencies: [reduced] })
+
+  // Potret dibuat ulang saat tata letak berganti: aktifkan lagi efek sentuhnya.
+  useEffect(() => {
+    if (!playIntro.current || reduced) { portrait.current?.scan(1); portrait.current?.lens(true) }
+  }, [pinned, reduced])
 
   useEffect(() => {
     const tl = root.current?.intro
@@ -219,7 +222,6 @@ export default function Opening({ ready, firstVisit }) {
     </>
   )
   const chips = ['Full-Stack', 'UI/UX', 'AI/ML']
-  const stats = [[projects.length, h.stats[0]], [certificates.length, h.stats[1]]]
 
   if (!pinned) {
     return (
@@ -234,7 +236,6 @@ export default function Opening({ ready, firstVisit }) {
           <div className="relative mt-6 max-w-md">{intro}</div>
           <ul data-intro="item" className="mt-5 flex flex-wrap justify-center gap-2 text-xs">
             {chips.map((c) => <li key={c} className="glass rounded-full px-3 py-1.5">{c}</li>)}
-            {stats.map(([n, label]) => <li key={label} className="glass rounded-full px-3 py-1.5"><b>{n}</b> {label}</li>)}
           </ul>
         </section>
         <section id="about" aria-labelledby="about-title" className="section">
@@ -283,16 +284,6 @@ export default function Opening({ ready, firstVisit }) {
               </li>
             ))}
           </ul>
-          <dl className="absolute right-[5%] bottom-[9%] flex gap-3">
-            {stats.map(([n, label], i) => (
-              <div key={label} data-intro="item">
-                <div className="card flex w-28 flex-col-reverse px-4 py-3" style={{ rotate: i ? '2deg' : '-3deg' }}>
-                  <dt className="text-[0.6875rem] text-muted">{label}</dt>
-                  <dd className="text-sunset w-fit font-display text-4xl font-bold">{n}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
         </div>
 
         <section data-about="layer" aria-labelledby="about-title" className="invisible pointer-events-none absolute inset-0 flex items-center pt-14">

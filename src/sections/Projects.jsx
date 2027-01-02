@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView, useMotionValue, useSpring, useTransform } from 'motion/react'
+import { AnimatePresence, motion, useInView, useMotionValue, useSpring, useTransform, useScroll, useVelocity } from 'motion/react'
 import { categories } from '../data/projects.js'
 import { techCounts } from '../data/skills.js'
 import { useLang } from '../hooks/useLang.jsx'
@@ -8,6 +8,7 @@ import { ChevronDown, Search, SlidersHorizontal } from 'lucide-react'
 import { scrollToId } from '../hooks/scroll.js'
 import { gsap, useGSAP } from '../lib/gsap.js'
 import { EASE, SPRING, Img } from '../components/ui.jsx'
+import Title from '../components/Title.jsx'
 
 // Placeholder yang "mengetik" contoh kata kunci.
 function useTyping(examples, active) {
@@ -188,19 +189,22 @@ function Card({ project, wide, half, index, onOpen, preload }) {
 
 export default function Projects({ results, filters, setFilters, onOpen, onReset, preload }) {
   const { t } = useLang()
+  const reduced = useReduced()
+  const { scrollY } = useScroll()
+  const skew = useSpring(useTransform(useVelocity(scrollY), [-2500, 2500], [3, -3]), { stiffness: 250, damping: 40 })
   return (
     <section aria-labelledby="projects-title" className="section">
       <div className="wrap">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <h2 id="projects-title" className="title">{t.projects.title}</h2>
+          <Title id="projects-title" text={t.projects.title} />
           <p className="max-w-[34ch] text-sm text-muted">{t.projects.text}</p>
         </div>
         <Finder filters={filters} setFilters={setFilters} count={results.length} />
-        <div id="project-grid" className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <motion.div id="project-grid" style={reduced ? undefined : { skewY: skew }} className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
           <AnimatePresence mode="popLayout">
             {results.map((p, i) => <Card key={p.id} index={i} project={p} wide={p.featured} half={results.length === 7 && i >= 5} onOpen={onOpen} preload={preload} />)}
           </AnimatePresence>
-        </div>
+        </motion.div>
         {!results.length && (
           <div className="card grid place-items-center gap-4 p-10 text-center">
             <p className="text-muted">{t.empty}</p>

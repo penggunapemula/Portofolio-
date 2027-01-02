@@ -13,6 +13,7 @@ import Marquee from './components/Marquee.jsx'
 import Cursor from './components/Cursor.jsx'
 import Assistant from './components/Assistant.jsx'
 import { ScrollTrigger } from './lib/gsap.js'
+import WebField from './components/WebField.jsx'
 import Opening from './sections/Opening.jsx'
 import Showcase from './sections/Showcase.jsx'
 import Projects from './sections/Projects.jsx'
@@ -138,6 +139,7 @@ export default function App() {
       <a href="#konten" onClick={(e) => { e.preventDefault(); document.getElementById('konten').focus(); scrollToId('about') }} className="btn fixed! top-3 left-3 z-[90] -translate-y-24 focus:translate-y-0">{t.skip}</a>
       <AnimatePresence>{intro && <Preloader key="preloader" onDone={finishIntro} />}</AnimatePresence>
       <div className="backdrop" aria-hidden="true"><i /><i /><i /></div>
+      <WebField />
       <div className="grain" aria-hidden="true" />
 
       <div>

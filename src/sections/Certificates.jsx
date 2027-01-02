@@ -1,4 +1,5 @@
 // Sertifikat sebagai tumpukan sticky: panel berikutnya menimpa, yang lama mengecil dan meredup.
+import Title from '../components/Title.jsx'
 import { useRef } from 'react'
 import { Maximize2 } from 'lucide-react'
 import certificates from '../data/certificates.js'
@@ -57,7 +58,7 @@ export default function Certificates({ onView }) {
   return (
     <section ref={root} id="certificates" aria-labelledby="certificates-title" className="section">
       <div className="wrap">
-        <h2 id="certificates-title" className="title mb-10">{c.title}</h2>
+        <Title id="certificates-title" className="mb-10" text={c.title} />
         <ul className={pinned ? '' : 'space-y-6'}>
           {certificates.map((cert, i) => (
             <li key={cert.id} data-panel className={pinned ? 'sticky mb-[10svh] h-[76svh]' : ''} style={pinned ? { top: `calc(12svh + ${i * 8}px)` } : undefined}>

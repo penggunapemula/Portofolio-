@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import media from '../../data/media.generated.js'
+import { gsap } from '../../lib/gsap.js'
 
 const CHARS = 'REACTLARAVELPYTHONFIGMA'
 const STOPS = [[124, 108, 255], [255, 107, 94], [255, 181, 71]]
@@ -15,11 +16,13 @@ export const FLIGHT = 1.4 // durasi terbang + jeda maksimum
  * Foto asli + potret huruf di canvas.
  * Ref: fly(t 0..1.4), scan(p 0..1), lens(aktif).
  */
-export default forwardRef(function CodePortrait({ alt, className = '' }, ref) {
+export default forwardRef(function CodePortrait({ alt: label, className = '' }, ref) {
   const box = useRef(null)
   const img = useRef(null)
   const canvas = useRef(null)
   const ring = useRef(null)
+  const alt = useRef(null)
+  const morph = useRef({ k: 0, x: 0, y: 0, on: false })
   const state = useRef({ points: [], t: FLIGHT, p: 1, cell: 8, w: 0, h: 0, lens: false, failed: false })
 
   const draw = () => {
@@ -56,19 +59,40 @@ export default forwardRef(function CodePortrait({ alt, className = '' }, ref) {
     line.style.top = `${p * 100}%`
   }
 
+  // Transformasi: lingkaran melebar dari titik kursor, foto asli berganti jadi foto kedua (seluruh badan).
+  const paint = () => {
+    const s = state.current
+    const m = morph.current
+    if (!img.current || !alt.current) return
+    const max = Math.hypot(img.current.offsetWidth, img.current.offsetHeight)
+    const r = m.k * max
+    const at = `${m.x}px ${m.y}px`
+    alt.current.style.clipPath = `circle(${r}px at ${at})`
+    alt.current.style.visibility = r > 0 ? 'visible' : 'hidden'
+    const mask = r > 0 ? `radial-gradient(circle at ${at}, transparent ${r}px, #000 ${r + 1}px)` : ''
+    img.current.style.maskImage = mask
+    img.current.style.webkitMaskImage = mask
+    const edge = ring.current.style
+    edge.width = edge.height = `${r * 2}px`
+    edge.transform = `translate(${m.x - r}px, ${m.y - r}px)`
+    edge.opacity = String(Math.max(0, Math.sin(Math.min(m.k, 1) * Math.PI)))
+  }
+
+  const morphTo = (on, x, y) => {
+    const m = morph.current
+    if (m.on === on || !state.current.lens) return
+    m.on = on
+    if (x !== undefined) Object.assign(m, { x, y })
+    box.current.setAttribute('aria-pressed', String(on))
+    gsap.to(m, { k: on ? 1 : 0, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : on ? 0.85 : 0.6, ease: on ? 'power3.inOut' : 'power2.inOut', overwrite: true, onUpdate: paint })
+  }
+
   const lens = (on) => {
     const s = state.current
-    if (s.failed || !img.current) return
+    if (s.failed) return
+    if (!on) morphTo(false)
     s.lens = on
     box.current.dataset.lens = on ? 'on' : 'off'
-    const mask = (inside) => `radial-gradient(circle 110px at var(--x) var(--y), ${inside ? '#000 99%, transparent' : 'transparent 99%, #000'} 100%)`
-    for (const [el, inside] of [[canvas.current, true], [img.current, false]]) {
-      el.style.maskImage = on ? mask(inside) : ''
-      el.style.webkitMaskImage = on ? mask(inside) : ''
-    }
-    if (on) { canvas.current.style.visibility = 'visible'; canvas.current.style.clipPath = 'none' }
-    ring.current.style.opacity = on ? '1' : '0'
-    if (!on) scan(s.p)
   }
 
   useImperativeHandle(ref, () => ({
@@ -136,57 +160,74 @@ export default forwardRef(function CodePortrait({ alt, className = '' }, ref) {
     const theme = new MutationObserver(later)
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 
-    // Lensa: mengikuti kursor/jari, bergerak sendiri saat diam.
-    const pos = { x: 0, y: 0, tx: 0, ty: 0, last: -1e9 }
-    let frame = 0
-    let visible = false
-    const loop = (now) => {
-      frame = requestAnimationFrame(loop)
-      if (!s.lens) return
-      if (now - pos.last > 2500) {
-        pos.tx = s.w * (0.5 + 0.16 * Math.sin(now / 2100))
-        pos.ty = s.h * (0.68 + 0.12 * Math.sin(now / 3300))
-      }
-      pos.x += (pos.tx - pos.x) * 0.18
-      pos.y += (pos.ty - pos.y) * 0.18
-      box.current.style.setProperty('--x', `${pos.x}px`)
-      box.current.style.setProperty('--y', `${pos.y}px`)
+    // Peta alfa kecil supaya efek hanya aktif saat kursor benar-benar menyentuh badan.
+    let alpha = null
+    const map = () => {
+      const c = document.createElement('canvas')
+      c.width = 62
+      c.height = 75
+      const ctx = c.getContext('2d', { willReadFrequently: true })
+      ctx.drawImage(el, 0, 0, 62, 75)
+      alpha = ctx.getImageData(0, 0, 62, 75).data
     }
-    const sync = () => {
-      cancelAnimationFrame(frame)
-      if (visible && !document.hidden) frame = requestAnimationFrame(loop)
+    if (el.complete && el.naturalWidth) map()
+    el.addEventListener('load', map)
+    const locate = (e) => {
+      const r = el.getBoundingClientRect()
+      const fx = (e.clientX - r.left) / r.width
+      const fy = (e.clientY - r.top) / r.height
+      const inside = fx >= 0 && fx < 1 && fy >= 0 && fy < 1
+      const hit = inside && (!alpha || alpha[(Math.floor(fy * 75) * 62 + Math.floor(fx * 62)) * 4 + 3] > 60)
+      // Tombol/tautan di atas foto tetap diprioritaskan.
+      return { hit: hit && !e.target.closest?.('a, button, input, textarea, [role=dialog]'), x: fx * el.offsetWidth, y: fy * el.offsetHeight }
     }
-    const seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() })
-    seen.observe(box.current)
-    document.addEventListener('visibilitychange', sync)
     const move = (e) => {
-      const r = img.current.getBoundingClientRect()
-      const x = ((e.clientX - r.left) / r.width) * s.w
-      const y = ((e.clientY - r.top) / r.height) * s.h
-      if (x < -60 || y < -60 || x > s.w + 60 || y > s.h + 60) return
-      Object.assign(pos, { tx: x, ty: y, last: performance.now() })
+      if (e.pointerType !== 'mouse') return
+      const p = locate(e)
+      morphTo(p.hit, p.x, p.y)
+    }
+    // Sentuh: ketuk untuk berubah, ketuk lagi untuk kembali.
+    let start = null
+    const down = (e) => { start = { x: e.clientX, y: e.clientY } }
+    const up = (e) => {
+      if (e.pointerType === 'mouse' || !start || Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) return
+      const p = locate(e)
+      if (p.hit) morphTo(!morph.current.on, p.x, p.y)
     }
     window.addEventListener('pointermove', move, { passive: true })
-    window.addEventListener('pointerdown', move, { passive: true })
+    window.addEventListener('pointerdown', down, { passive: true })
+    window.addEventListener('pointerup', up, { passive: true })
     return () => {
       clearTimeout(timer)
-      cancelAnimationFrame(frame)
+      gsap.killTweensOf(morph.current)
+      el.removeEventListener('load', map)
       el.removeEventListener('load', build)
       size.disconnect()
       theme.disconnect()
-      seen.disconnect()
-      document.removeEventListener('visibilitychange', sync)
       window.removeEventListener('pointermove', move)
-      window.removeEventListener('pointerdown', move)
+      window.removeEventListener('pointerdown', down)
+      window.removeEventListener('pointerup', up)
     }
   }, [])
 
   return (
-    <div ref={box} className={`relative touch-pan-y ${className}`} style={{ '--x': '50%', '--y': '34%' }}>
+    <div
+      ref={box}
+      className={`relative touch-pan-y ${className}`}
+      role="button"
+      tabIndex={0}
+      aria-pressed="false"
+      aria-label={label}
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return
+        e.preventDefault()
+        morphTo(!morph.current.on, img.current.offsetWidth / 2, img.current.offsetHeight * 0.3)
+      }}
+    >
       <img
         ref={img}
         src="/images/profile.webp"
-        alt={alt}
+        alt=""
         width={media.profile.width}
         height={media.profile.height}
         fetchPriority="high"
@@ -194,9 +235,10 @@ export default forwardRef(function CodePortrait({ alt, className = '' }, ref) {
         className="block h-full w-auto max-w-none"
         onError={() => { state.current.failed = true }}
       />
+      {media.alt && <img ref={alt} src="/images/profile-alt.webp" alt="" aria-hidden="true" draggable={false} className="pointer-events-none invisible absolute inset-0 h-full w-full object-contain object-bottom" />}
       <canvas ref={canvas} aria-hidden="true" className="pointer-events-none invisible absolute inset-0 h-full w-full" />
       <span data-scan aria-hidden="true" className="pointer-events-none absolute -inset-x-6 h-0.5 bg-amber opacity-0 shadow-[0_0_18px_4px_rgb(255_181_71/0.7)]" />
-      <span ref={ring} aria-hidden="true" className="pointer-events-none absolute top-0 left-0 size-[220px] rounded-full border border-violet/60 opacity-0" style={{ transform: 'translate(calc(var(--x) - 110px), calc(var(--y) - 110px))' }} />
+      <span ref={ring} aria-hidden="true" className="pointer-events-none absolute top-0 left-0 rounded-full border-2 border-coral opacity-0 shadow-[0_0_30px_6px_rgb(255_107_94/0.6),inset_0_0_30px_6px_rgb(124_108_255/0.5)]" />
     </div>
   )
 })
