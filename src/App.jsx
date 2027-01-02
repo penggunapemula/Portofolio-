@@ -138,7 +138,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a href="#konten" onClick={(e) => { e.preventDefault(); document.getElementById('konten').focus(); scrollToId('about') }} className="btn fixed! top-3 left-3 z-[90] -translate-y-24 focus:translate-y-0">{t.skip}</a>
       <AnimatePresence>{intro && <Preloader key="preloader" onDone={finishIntro} />}</AnimatePresence>
-      <div className="backdrop" aria-hidden="true"><i /><i /><i /></div>
+      <div className="backdrop" aria-hidden="true"><i /><i /><i /><b /><b /><b /></div>
       <WebField />
       <div className="grain" aria-hidden="true" />
 

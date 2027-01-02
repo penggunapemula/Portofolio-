@@ -77,7 +77,7 @@ export default function Footer({ onOpen }) {
         transition={{ staggerChildren: 0.06 }}
       >
         {[...mark].map((letter, i) => (
-          <motion.span key={i} className="bg-gradient-to-b from-violet/60 to-coral/10 bg-clip-text text-transparent" variants={{ hidden: { y: '100%' }, shown: { y: '0%' } }} transition={{ duration: 0.8, ease: EASE }}>{letter}</motion.span>
+          <motion.span key={i} className="footer-letter bg-gradient-to-b from-violet/60 to-coral/10 bg-clip-text text-transparent" style={{ animationDelay: `${i * 0.18}s` }} variants={{ hidden: { y: '100%' }, shown: { y: '0%' } }} transition={{ duration: 0.8, ease: EASE }}>{letter}</motion.span>
         ))}
       </motion.div>
     </footer>

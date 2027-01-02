@@ -40,6 +40,37 @@ function BaliClock() {
   return <time className="font-display font-semibold tabular-nums">{time} WITA</time>
 }
 
+// Peran diketik bergantian. Teks lengkapnya tetap dibaca pembaca layar.
+function Roles({ text }) {
+  const reduced = useReduced()
+  const [shown, setShown] = useState(null)
+  useEffect(() => {
+    if (reduced) { setShown(null); return }
+    const roles = text.split(' & ')
+    let word = 0
+    let length = roles[0].length
+    let step = -1
+    let timer
+    const tick = () => {
+      length += step
+      setShown(roles[word].slice(0, length))
+      let wait = step > 0 ? 70 : 35
+      if (length === roles[word].length) { step = -1; wait = 1800 }
+      else if (length === 0) { step = 1; word = (word + 1) % roles.length; wait = 300 }
+      timer = setTimeout(tick, wait)
+    }
+    timer = setTimeout(tick, 2600)
+    return () => clearTimeout(timer)
+  }, [text, reduced])
+  if (reduced) return text
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" className="caret">{shown ?? text.split(' & ')[0]}</span>
+    </>
+  )
+}
+
 function Aboutcopy() {
   const { t, lang } = useLang()
   const start = (id) => experiences.find((x) => x.id === id).start
@@ -192,7 +223,7 @@ export default function Opening({ ready, firstVisit }) {
     <p ref={ref} aria-hidden="true" className="hero-word inline-block">
       {[FIRST.slice(0, 4), FIRST.slice(4)].map((half, i) => (
         <span key={half} data-split={i ? 'right' : 'left'} className="inline-block">
-          <span className="inline-block overflow-hidden pb-[0.04em] align-top">
+          <span className="-mt-[0.1em] inline-block overflow-hidden pt-[0.1em] pb-[0.04em] align-top">
             {[...half].map((letter, j) => <span key={j} data-letter className="hero-letter">{letter}</span>)}
           </span>
         </span>
@@ -214,7 +245,7 @@ export default function Opening({ ready, firstVisit }) {
       <h1 data-intro="title" className="mt-2 font-display text-[clamp(1.5rem,min(2.3vw,4vh),2.25rem)] leading-[1.1] font-bold tracking-[-0.035em]">
         <span className="sr-only">{profile.name}. </span>{h.title}
       </h1>
-      <p data-intro="title" className="mt-3 text-xs text-muted">{profile.headline[lang]}</p>
+      <p data-intro="title" className="mt-3 min-h-[1.65em] text-sm font-medium text-accent"><Roles text={profile.headline[lang]} /></p>
       <div data-intro="item" className="mt-5 flex flex-wrap gap-3 max-lg:justify-center max-sm:gap-2 max-sm:[&_.btn]:px-3.5! max-[380px]:[&_.btn]:px-2.5! max-[380px]:[&_.btn]:text-xs!">
         <Magnetic><button type="button" className="btn" onClick={() => scrollToId('projects')}>{h.see} <ArrowRight size={15} aria-hidden="true" /></button></Magnetic>
         {media.cv && <a className="btn btn-ghost" href="/cv.pdf" download="CV-I-Gede-Andhika-Pratama.pdf"><Download size={15} aria-hidden="true" /> {t.cta.cv}</a>}

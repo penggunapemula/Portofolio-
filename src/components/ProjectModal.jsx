@@ -80,6 +80,8 @@ export default function ProjectModal({ id, onOpen, onClose }) {
           </div>
         </div>
 
+        <p aria-live="polite" className="mt-2 text-center text-xs text-muted">{project.images[shot].alt[lang]}</p>
+
         {total > 1 && (
           <ul className="mt-3 flex gap-2 overflow-x-auto p-1">
             {project.images.map((image, i) => (
@@ -96,8 +98,12 @@ export default function ProjectModal({ id, onOpen, onClose }) {
           <div>
             <h2 className="text-2xl font-medium">{project.title}</h2>
             <p className="mt-3 text-sm text-muted">{project.description[lang]}</p>
-            <h3 className="mt-6 text-sm font-medium">{m.role}</h3>
-            <p className="mt-1 text-sm text-muted">{project.role[lang]}</p>
+            {[[m.problem, project.problem], [m.role, project.role], [m.result, project.result]].filter(([, v]) => v?.[lang]).map(([label, v]) => (
+              <div key={label}>
+                <h3 className="mt-6 text-sm font-medium">{label}</h3>
+                <p className="mt-1 text-sm text-muted">{v[lang]}</p>
+              </div>
+            ))}
             <h3 className="mt-6 text-sm font-medium">{m.tech}</h3>
             <ul className="mt-2 flex flex-wrap gap-2">
               {project.tech.map((tag) => <li key={tag} className="rounded-full bg-card px-3 py-1 text-xs">{tag}</li>)}
@@ -109,11 +115,33 @@ export default function ProjectModal({ id, onOpen, onClose }) {
           </div>
           <div className="card p-5">
             <h3 className="text-sm font-medium">{m.features}</h3>
-            <ul className="mt-2 divide-y divide-line">
-              {project.features[lang].map((f) => <li key={f} className="py-2 text-[0.8125rem] text-muted">{f}</li>)}
-            </ul>
+            <ol className="mt-2 divide-y divide-line">
+              {project.features[lang].map((f, i) => (
+                <li key={f} className="flex gap-3 py-2 text-[0.8125rem] text-muted">
+                  <span aria-hidden="true" className="text-sunset font-semibold tabular-nums">{String(i + 1).padStart(2, '0')}</span>{f}
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
+
+        {total > 1 && (
+          <section className="mt-8 border-t border-line pt-6">
+            <h3 className="text-base font-medium">{m.tour}</h3>
+            <ol className="mt-4 grid gap-4 sm:grid-cols-2">
+              {project.images.map((image, i) => (
+                <motion.li key={image.src} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, root: scroller }} transition={{ duration: 0.6, ease: EASE }}>
+                  <button type="button" onClick={() => { go(i); scroller.current?.scrollTo({ top: 0, behavior: 'smooth' }) }} className="card block w-full overflow-hidden p-2 text-left">
+                    <span className="block aspect-[16/10] overflow-hidden rounded-xl">
+                      <Img src={image.src} alt="" name="" sizes="(min-width: 640px) 440px, 100vw" className="h-full w-full" imgClass="object-cover object-top" />
+                    </span>
+                    <span className="block px-2 pt-2 pb-1 text-xs text-muted">{i + 1}. {image.alt[lang]}</span>
+                  </button>
+                </motion.li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <div className="mt-6 grid grid-cols-2 gap-3 border-t border-line pt-5">
           {[[-1, m.prevProject], [1, m.nextProject]].map(([d, label]) => (

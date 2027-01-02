@@ -11,6 +11,9 @@ export const categories = [
 
 export const categoryName = { webapp: 'Web Application', ai: 'AI / Machine Learning', uiux: 'UI/UX Design' }
 
+// Studi kasus (opsional): isi `problem` dan `result` pada sebuah project, bagiannya otomatis muncul di detail.
+//   problem: { id: 'Masalah yang diselesaikan', en: 'The problem it solves' },
+//   result: { id: 'Hasil atau dampaknya', en: 'The outcome' },
 const projects = [
   {
     id: 'sivenpus',
